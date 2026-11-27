@@ -1,0 +1,26 @@
+/* CSS is how you can add style to your website, such as colors, fonts, and positioning of your
+   HTML content. To learn how to do something, just try searching Google for questions like
+   "how to change link color." */
+
+body {
+  background-color: black;
+  color: black;
+  font-family: Verdana;
+}
+
+/* 1. Unvisited link */
+a:link {
+  color: #34ABFA;
+  text-decoration: none; /* Removes the default underline if desired */
+}
+
+/* 2. Visited link */
+a:visited {
+  color: #1B6EAB;
+}
+
+@media only screen and (max-width: 575px) {
+.my-class {
+font-size: 2em;
+}
+}

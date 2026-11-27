@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- ngl the random image part of this page is vibecoded because i cant be bothered to spend an hour or two troubleshooting something that just shows a random picture of yui hirasawa -->
+<!-- eh ill probably learn how eventually -->
+
+<html>
+  <head>
+    <title>woag</title>
+    <link href="favicon.ico" rel="icon" type="image/x-icon" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+      body {
+        background-color: black;
+        color: white;
+        font-family: "Monaco", "Courier New", monospace;
+        font-size: 18px;
+      }
+      footer {
+        text-align: center;
+        width: 100%;
+        font-size: 14px;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .main-content {
+        flex: 1;
+      }
+      #random-image {
+            width: 500px;
+            height: auto;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+  </head>
+  <body>
+    <div class="main-content">
+      <center>
+        <div>&nbsp;</div>
+        <a href="/"><img src="/cyberpunkbanner.png" alt="banner" /></a>
+        <div></div>
+        <img src="/underconstruction.gif" alt="UNDER CONSTRUCTION" />
+        <div></div>
+      </center>
+    
+    <center>
+    <div>&nbsp;</div>
+    <div>&nbsp;</div>
+    
+    <!-- Added an onerror fallback handler to capture and fix any hidden file loading failures instantly -->
+    <img id="random-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="where did she go" onerror="this.onerror=null; this.src='yui3.gif';">
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            // 1. Your exact image filenames (left completely unchanged)
+            const images = [
+                "yui1.jpg",
+                "yui2.jpg",
+                "yui3.gif",
+                "yui4.jpg",
+                "yui5.jpg",
+                "yui6.jpg",
+                "yui7.jpg",
+                "yui8.jpg",
+                "yui9.jpg",
+                "yui10.webp",
+                "yui11.jpg",
+                "yui12.webp",
+                "yui13.jpg",
+                "yui14.jpg",
+                "yui15.jpg",
+                "yui16.jpg",
+                "yui17.jpg",
+                "yui18.jpg",
+                "yui19.jpg",
+                "yui20.jpg",
+                "yui21.jpg",
+                "yui22.jpg",
+                "yui23.jpg",
+                "yui24.png",
+                "yui25.jpg",
+                "yui26.jpg",
+                "yui27.jpg",
+                "yui28.jpg",
+                "yui29.jpg",
+                "yui30.jpg",
+                "yui31.jpg",
+                "yui32.jpg",
+                "yui33.jpg",
+                "yui34.jpg",
+                "yui35.png",
+                "yui36.jpg",
+                "yui37.jpg",
+                "yui38.jpg",
+                "yui39.jpg",
+                "yui40.jpg",
+                "yui41.jpg",
+                "yui42.jpg",
+                "yui43.jpg",
+                "yui44.jpg",
+                "yui45.png",
+                "yui46.png",
+                "yui47.jpg",
+                "yui48.jpg",
+                "yui49.jpg",
+                "yui50.jpg",
+                "yui51.jpg",
+                "yui52.jpg",
+                "yui53.jpg",
+                "yui54.jpg",
+                "yui55.jpg",
+                "yui56.webp",
+                "yui57.png",
+                "yui58.jpg"
+            ];
+
+            // 2. Retrieve the index of the image shown on the last visit
+            const lastIndex = localStorage.getItem('last_yui_index');
+            
+            // 3. Create a pool of indexes excluding the last one viewed
+            let availableIndexes = [];
+            for (let i = 0; i < images.length; i++) {
+                if (i !== parseInt(lastIndex)) {
+                    availableIndexes.push(i);
+                }
+            }
+
+            // 4. Select a random index from the filtered pool
+            const randomPoolIndex = Math.floor(Math.random() * availableIndexes.length);
+            const selectedIndex = availableIndexes[randomPoolIndex];
+
+            // 5. Update the DOM element safely and save the new index choice
+            document.getElementById("random-image").src = images[selectedIndex];
+            localStorage.setItem('last_yui_index', selectedIndex);
+        });
+    </script>
+
+      </center>
+    
+   </div> 
+  </body>
+</html>
